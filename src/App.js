@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Provider } from "react-redux";
+import { store } from "./store";
+import Header from "./components/header";
+import BookList from "./pages/BookList";
+import AddBook from "./pages/AddBook";
+import EditBook from "./pages/EditBook";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-function App() {
+const queryClient = new QueryClient();
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        <Router>
+          <Header />
+          <Routes>
+            <Route path="/" element={<BookList />} />
+            <Route path="/add" element={<AddBook />} />
+            <Route path="/edit/:id" element={<EditBook />} />
+          </Routes>
+        </Router>
+      </QueryClientProvider>
+    </Provider>
   );
-}
+};
 
 export default App;
