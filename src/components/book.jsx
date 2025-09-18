@@ -15,7 +15,6 @@ const Book = ({ book, onEdit, onDelete }) => {
 
   return (
     <Card sx={{ width: 280, borderRadius: 3, boxShadow: 3, p: 1, m: 1, position: "relative" }}>
-      {/* Menu Icon */}
       <IconButton
         aria-label="more"
         sx={{ position: "absolute", top: 5, right: 5 }}
@@ -43,7 +42,6 @@ const Book = ({ book, onEdit, onDelete }) => {
         </MenuItem>
       </Menu>
 
-      {/* Book Content */}
       <CardContent>
         <Typography variant="h6">{book.title}</Typography>
         <Typography variant="body2"><strong>Author:</strong> {book.author}</Typography>

@@ -27,7 +27,6 @@ const BookDialog = ({ open, onClose, onSave, initialData }) => {
   });
 
   const submitHandler = (data) => {
-    // convert year to number
     onSave({ ...data, year: parseInt(data.year) });
   };
 

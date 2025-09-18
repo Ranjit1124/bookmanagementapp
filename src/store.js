@@ -4,9 +4,9 @@ const uiSlice = createSlice({
   name: "ui",
   initialState: {
     selectedBook: null,
-    filter: "",        // title search
-    genreFilter: "",   // genre dropdown
-    statusFilter: "",  // availability status dropdown
+    filter: "",        
+    genreFilter: "",   
+    statusFilter: "",  
   },
   reducers: {
     setSelectedBook: (state, action) => {
@@ -24,7 +24,6 @@ const uiSlice = createSlice({
   },
 });
 
-// Export actions
 export const {
   setSelectedBook,
   setFilter,
@@ -32,7 +31,6 @@ export const {
   setStatusFilter,
 } = uiSlice.actions;
 
-// Configure store
 export const store = configureStore({
   reducer: {
     ui: uiSlice.reducer,
